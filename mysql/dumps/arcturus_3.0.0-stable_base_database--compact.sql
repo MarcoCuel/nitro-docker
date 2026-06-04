@@ -526,7 +526,7 @@ CREATE TABLE `hotelview_news` (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
 /*!40101 SET character_set_client = @saved_cs_client */;
-INSERT INTO `hotelview_news` VALUES (1,'Open Your Summer Calendar!','Between the 1st and 31st od July, every day you will recive a free gift from your Summer Calendar. Open yours Now!','Open it!','client','openView/calendar','web_promo_small/spromo_h20_calrew.png');
+INSERT INTO `hotelview_news` VALUES (1,'Cromunismo','Between the 1st and 31st od July, every day you will recive a free gift from your Summer Calendar. Open yours Now!','Open it!','client','openView/calendar','web_promo_small/spromo_h20_calrew.png');
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `items` (

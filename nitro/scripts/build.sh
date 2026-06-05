@@ -8,6 +8,7 @@ cd /app/nitro-react; yarn install;
 
 supervisorctl start swf-http-server
 supervisorctl start assets-http-server
+supervisorctl start cms-api
 supervisorctl start nitro-dev-server
 
 tail -f /dev/null

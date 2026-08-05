@@ -153,6 +153,19 @@ work cross-platform — keep shell syntax portable (bash-compatible, no PowerShe
   not "fix" it by adding a parameterised query library unless asked.
 - **`just clean-docker` wipes the DB.** The volume `volume-mysql` is deleted. Only
   run when you really mean it.
+- **Tab-inactive disconnects are a known issue — there's a keep-alive layer.**
+  The emulator's `IdleTimeoutHandler` (`networking/gameserver/GameServer.java`)
+  closes the channel if the client misses a pong for `pongTimeoutSeconds`
+  (currently 300s — bumped from 60s to tolerate backgrounded tabs). On the
+  client, `nitro/nitro-react/src/hooks/useConnectionKeepAlive.ts` schedules a
+  silent page reload when the connection drops after authentication, and
+  `useVisibilityHeartbeat.ts` fires a pong immediately on
+  `visibilitychange` to `visible`. The reload counter is persisted in
+  `localStorage` (key `nitro.connection.reconnect`) inside a 60s sliding
+  window — after 6 drops the hook surfaces a real `failed` state instead of
+  looping. If you're tweaking the emulator's `IdleTimeoutHandler`, keep the
+  client/server in sync: dropping the server timeout below 60s will re-open
+  the loop in `useConnectionKeepAlive`.
 
 ---
 

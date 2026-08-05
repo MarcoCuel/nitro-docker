@@ -2,4 +2,4 @@
 **/*.pid
 emulator/logging
 nitro/nitro-assets/*
-.DS_Store
+**/.DS_Store

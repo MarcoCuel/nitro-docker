@@ -189,7 +189,7 @@ const register = async ({ username, email, password }, ip) =>
         INSERT INTO users
             (username, real_name, password, mail, mail_verified, account_created, account_day_of_birth, last_login, last_online, motto, look, gender, rank, credits, pixels, points, online, auth_ticket, ip_register, ip_current, machine_id, home_room)
         VALUES
-            (${ sqlString(cleanUsername) }, ${ sqlString(cleanUsername) }, '', ${ sqlString(cleanEmail) }, '1', ${ now }, 1, ${ now }, ${ now }, ${ sqlString(cleanUsername) }, ${ sqlString(DEFAULT_LOOK) }, 'M', 1, 2500, 500, 10, '0', ${ sqlString(ssoTicket) }, ${ sqlString(ip) }, ${ sqlString(ip) }, ${ sqlString(machineId) }, 0);
+            (${ sqlString(cleanUsername) }, ${ sqlString(cleanUsername) }, '', ${ sqlString(cleanEmail) }, '1', ${ now }, 1, ${ now }, ${ now }, ${ sqlString(cleanUsername) }, ${ sqlString(DEFAULT_LOOK) }, 'M', 1, 100, 500, 10, '0', ${ sqlString(ssoTicket) }, ${ sqlString(ip) }, ${ sqlString(ip) }, ${ sqlString(machineId) }, 0);
         SET @cms_user_id = LAST_INSERT_ID();
         INSERT INTO cms_users (user_id, email, password_hash, created_at, updated_at)
             VALUES (@cms_user_id, ${ sqlString(cleanEmail) }, ${ sqlString(passwordHash) }, ${ now }, ${ now });

@@ -202,6 +202,16 @@ work cross-platform — keep shell syntax portable (bash-compatible, no PowerShe
 - **Add a new just recipe**: append to `justfile`, document the new command in
   the table in `README.md`, and add a one-liner here too if the gotcha is non-obvious.
 
+## SCSS and class naming
+
+- Never prefix class names with the page or technical name (`cms-shell`,
+  `landing-wrapper`, `page-stage`, `auth-stage`, etc.). Name elements by their
+  visual function: `auth`, `hero`, `container`, `content`, `media`, `header`,
+  `sidebar`, `navigation`, `toolbar`, `preview`, `canvas`, `controls`, `footer`.
+- Write SCSS as SCSS. Use `&` nesting for elements, modifiers, states, and
+  pseudo-classes. Do not paste flat CSS selectors into a `.scss` file.
+- Keep nesting to three levels deep when possible.
+
 ---
 
 ## Things that are NOT in scope for agents

@@ -10,11 +10,11 @@ install:
 
 # Start Mysql, Arcturus Emulator & Nitro (not in daemon mod)
 start-all:
-  docker-compose up
+  docker compose up
 
 # Close docker containers, remove images and clean volumes
 clean-docker:
-  docker-compose down
+  docker compose down
   docker image rm nitro-docker_arcturus -f
   docker image rm nitro-docker_nitro -f
   docker volume rm nitro-docker_volume-arcturus-maven-repo
